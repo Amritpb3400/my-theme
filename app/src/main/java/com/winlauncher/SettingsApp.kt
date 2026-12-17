@@ -405,7 +405,7 @@ fun PersonalizationPage() {
                                     if (sel) Color(0xFF4F83FF) else Color(0xFF55555F),
                                     RoundedCornerShape(6.dp)
                                 )
-                                .clickable { Cfg.setWall(i) }
+                                .clickable { Cfg.updateWall(i) }
                         )
                         Text(WALL_NAMES[i], color = Color(0xFFAAAAB6), fontSize = 11.sp)
                     }

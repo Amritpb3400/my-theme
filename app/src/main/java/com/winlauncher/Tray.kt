@@ -249,7 +249,7 @@ fun BoxScope.QuickSettings(resumeTick: Int, onSettings: () -> Unit) {
             QTile("🔵", "Bluetooth", false) { openSys(ctx, Settings.ACTION_BLUETOOTH_SETTINGS) }
             QTile("🔄", "Landscape", Cfg.forceLandscape) {
                 val on = !Cfg.forceLandscape
-                Cfg.setForceLandscape(on)
+                Cfg.updateForceLandscape(on)
                 if (on && !OrientationService.canOverlay(ctx)) {
                     OrientationService.requestOverlayPermission(ctx)
                 }

@@ -38,12 +38,12 @@ object Cfg {
         if (lockOn) LockState.locked = true
     }
 
-    fun setWall(v: Int) {
+    fun updateWall(v: Int) {
         wall = v
         sp?.edit()?.putInt("wall", v)?.apply()
     }
 
-    fun setForceLandscape(v: Boolean) {
+    fun updateForceLandscape(v: Boolean) {
         forceLandscape = v
         sp?.edit()?.putBoolean("force_landscape", v)?.apply()
     }
@@ -53,12 +53,12 @@ object Cfg {
         sp?.edit()?.putBoolean("toasts_on", v)?.apply()
     }
 
-    fun setLockOn(v: Boolean) {
+    fun updateLockOn(v: Boolean) {
         lockOn = v
         sp?.edit()?.putBoolean("lock_on", v)?.apply()
     }
 
-    fun setUserName(v: String) {
+    fun updateUserName(v: String) {
         val n = v.trim().ifEmpty { "User" }
         userName = n
         sp?.edit()?.putString("user_name", n)?.apply()

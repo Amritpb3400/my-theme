@@ -124,11 +124,11 @@ fun AccountsPage() {
     SCard {
         Text("Your name", color = Color.White, fontSize = 13.sp)
         Spacer(Modifier.height(6.dp))
-        SField(name, { name = it; Cfg.setUserName(it) }, "User")
+        SField(name, { name = it; Cfg.updateUserName(it) }, "User")
     }
     SCard {
         SRow("Windows lock screen", "Screen off ke baad lock screen aur sign-in dikhao") {
-            Switch(checked = Cfg.lockOn, onCheckedChange = { Cfg.setLockOn(it) })
+            Switch(checked = Cfg.lockOn, onCheckedChange = { Cfg.updateLockOn(it) })
         }
         SNote("Android ka apna lock (PIN / fingerprint) alag se chalta rahega. Ye uske upar ek extra Windows-style layer hai.")
         SRow("Lock now", "Abhi lock screen dikhao") {
@@ -179,7 +179,7 @@ fun AppsPage(resumeTick: Int) {
             Switch(
                 checked = Cfg.forceLandscape,
                 onCheckedChange = { on ->
-                    Cfg.setForceLandscape(on)
+                    Cfg.updateForceLandscape(on)
                     if (on && !OrientationService.canOverlay(ctx)) {
                         OrientationService.requestOverlayPermission(ctx)
                     }
